@@ -80,6 +80,7 @@ export default function App() {
         open={notesOpen}
         notes={notes.notes}
         onRemove={notes.remove}
+        onClearAll={notes.clearAll}
         onExport={notes.exportAll}
         onClose={() => setNotesOpen(false)}
       />

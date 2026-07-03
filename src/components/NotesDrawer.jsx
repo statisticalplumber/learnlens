@@ -1,13 +1,17 @@
 import { HtmlView } from "./HtmlView.jsx";
 
-export function NotesDrawer({ open, notes, onRemove, onExport, onClose }) {
+export function NotesDrawer({ open, notes, onRemove, onClearAll, onExport, onClose }) {
   if (!open) return null;
+  const clearAll = () => {
+    if (window.confirm(`Delete all ${notes.length} notes? This cannot be undone.`)) onClearAll();
+  };
   return (
     <div className="notes-drawer">
       <div className="notes-head">
         <h3>📓 Notebook</h3>
         <div className="notes-head-actions">
           <button className="btn ghost" onClick={onExport} disabled={!notes.length}>⬇ Export</button>
+          <button className="btn ghost danger-text" onClick={clearAll} disabled={!notes.length}>🗑 Clear all</button>
           <button className="btn ghost" onClick={onClose}>✕</button>
         </div>
       </div>
@@ -19,7 +23,7 @@ export function NotesDrawer({ open, notes, onRemove, onExport, onClose }) {
           <div key={n.id} className="note">
             <div className="note-meta">
               <span>{new Date(n.ts).toLocaleString()}</span>
-              <button onClick={() => onRemove(n.id)} title="Delete note">🗑</button>
+              <button className="note-delete" onClick={() => onRemove(n.id)}>🗑 Delete</button>
             </div>
             <HtmlView html={n.html} />
           </div>

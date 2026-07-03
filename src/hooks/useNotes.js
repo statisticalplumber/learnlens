@@ -15,6 +15,7 @@ export function useNotes() {
 
   const add = (html) => setNotes((n) => [{ id: crypto.randomUUID(), ts: Date.now(), html }, ...n]);
   const remove = (id) => setNotes((n) => n.filter((x) => x.id !== id));
+  const clearAll = () => setNotes([]);
 
   const exportAll = () => {
     const body = notes
@@ -27,5 +28,5 @@ export function useNotes() {
     downloadText("learnlens-notes.html", doc, "text/html");
   };
 
-  return { notes, add, remove, exportAll };
+  return { notes, add, remove, clearAll, exportAll };
 }
