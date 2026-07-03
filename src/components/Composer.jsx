@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function Composer({ onSend, streaming, onStop, shots, removeShot, sharing, fps }) {
+export function Composer({ onSend, streaming, onStop, shots, removeShot, audioClip, removeAudio, sharing, fps }) {
   const [text, setText] = useState("");
 
   const submit = () => {
@@ -10,9 +10,11 @@ export function Composer({ onSend, streaming, onStop, shots, removeShot, sharing
     setText("");
   };
 
+  const hasAttachments = shots.length > 0 || audioClip;
+
   return (
     <div className="composer">
-      {shots.length > 0 && (
+      {hasAttachments && (
         <div className="shot-tray">
           {shots.map((src, i) => (
             <div key={i} className="shot">
@@ -20,6 +22,12 @@ export function Composer({ onSend, streaming, onStop, shots, removeShot, sharing
               <button onClick={() => removeShot(i)} title="Remove">✕</button>
             </div>
           ))}
+          {audioClip && (
+            <div className="shot audio-chip">
+              🎙️ {audioClip.seconds}s audio
+              <button onClick={removeAudio} title="Remove">✕</button>
+            </div>
+          )}
         </div>
       )}
       <div className="composer-row">
@@ -37,8 +45,9 @@ export function Composer({ onSend, streaming, onStop, shots, removeShot, sharing
         )}
       </div>
       <p className="hint small">
-        {shots.length > 0
-          ? `${shots.length} snapshot(s) will be attached`
+        {hasAttachments
+          ? [shots.length ? `${shots.length} frame(s)` : null, audioClip ? `${audioClip.seconds}s audio` : null]
+              .filter(Boolean).join(" + ") + " will be attached"
           : sharing
             ? fps > 0 ? "Latest live frame attaches automatically" : "A fresh frame is captured when you send"
             : "No screen attached"}

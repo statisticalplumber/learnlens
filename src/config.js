@@ -10,6 +10,12 @@ export const DEFAULTS = {
   model: "gemma-3-12b-it",
   maxTokens: 2048,
   temperature: 0.6,
+  // clip recording (opt-in; app behaves as before while disabled)
+  recordingEnabled: false,
+  captureMode: "av", // "av" | "video" | "audio"
+  frameNth: 2, // send every Nth buffered frame (buffer runs at 1 fps)
+  clipSeconds: 10, // window auto-attached by the trigger word
+  triggerWord: "record",
 };
 
 export function loadSettings() {

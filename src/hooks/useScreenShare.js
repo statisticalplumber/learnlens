@@ -13,12 +13,12 @@ export function useScreenShare() {
     });
   }, []);
 
-  const start = useCallback(async () => {
+  const start = useCallback(async (withAudio = false) => {
     setError("");
     try {
       const s = await navigator.mediaDevices.getDisplayMedia({
         video: { frameRate: 10 },
-        audio: false,
+        audio: withAudio,
       });
       s.getVideoTracks()[0].addEventListener("ended", stop); // user hit browser's "Stop sharing"
       setStream(s);
@@ -33,5 +33,5 @@ export function useScreenShare() {
 
   useEffect(() => () => stream?.getTracks().forEach((t) => t.stop()), [stream]);
 
-  return { videoRef, sharing: !!stream, start, stop, error };
+  return { videoRef, stream, sharing: !!stream, start, stop, error };
 }

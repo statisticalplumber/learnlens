@@ -1,16 +1,24 @@
 import { FPS_OPTIONS } from "../hooks/useAutoCapture.js";
 
-export function SharePanel({ share, fps, setFps, onSnapshot, frameCount }) {
+export function SharePanel({ share, fps, setFps, onSnapshot, frameCount, recording, hasAudio, captureMode, onClip }) {
   const { videoRef, sharing, start, stop, error } = share;
+  const wantsAudio = captureMode !== "video";
   return (
     <aside className="share-panel">
       <div className="panel-head">
         <h2>🖥️ Screen</h2>
-        {sharing && fps > 0 && (
-          <span className="live-badge">
-            <span className="dot" /> LIVE · {fps} fps · {frameCount} frames
-          </span>
-        )}
+        <div className="badges">
+          {recording && (
+            <span className="live-badge rec">
+              <span className="dot" /> REC {hasAudio ? "🎙️+🎬" : "🎬"}
+            </span>
+          )}
+          {sharing && fps > 0 && (
+            <span className="live-badge">
+              <span className="dot" /> LIVE · {fps} fps · {frameCount} frames
+            </span>
+          )}
+        </div>
       </div>
 
       <div className={`video-wrap ${sharing ? "" : "empty"}`}>
@@ -50,6 +58,21 @@ export function SharePanel({ share, fps, setFps, onSnapshot, frameCount }) {
             : "Use 📸 Snapshot to pick exactly which frames to send."}
         </p>
       </div>
+
+      {recording && (
+        <div className="fps-row">
+          <label>Attach recent clip</label>
+          <div className="clip-buttons">
+            <button className="btn" onClick={() => onClip(10)}>⏪ Last 10 s</button>
+            <button className="btn" onClick={() => onClip(30)}>⏪ Last 30 s</button>
+          </div>
+          <p className="hint small">
+            {wantsAudio && !hasAudio
+              ? "No audio track — re-share and tick “share audio” to include sound."
+              : "Adds sampled frames" + (wantsAudio && hasAudio ? " + audio" : "") + " from the buffer to your next message."}
+          </p>
+        </div>
+      )}
     </aside>
   );
 }

@@ -2,18 +2,20 @@ import { useCallback, useRef, useState } from "react";
 import { streamChat } from "../lib/llmClient.js";
 import { SYSTEM_PROMPT } from "../lib/prompts.js";
 
-/** Only the newest turn carries images; older turns keep a text note to save context. */
+/** Only the newest turn carries images/audio; older turns keep a text note to save context. */
 function toApiMessages(history) {
-  const lastWithImages = history.findLastIndex((m) => m.images?.length);
+  const lastWithMedia = history.findLastIndex((m) => m.images?.length || m.audio);
   const turns = history.map((m, i) => {
     if (m.role === "assistant") return { role: "assistant", content: m.html };
-    if (!m.images?.length || i !== lastWithImages)
-      return { role: "user", content: m.text + (m.images?.length ? "\n(screenshot was attached)" : "") };
+    const hasMedia = m.images?.length || m.audio;
+    if (!hasMedia || i !== lastWithMedia)
+      return { role: "user", content: m.text + (hasMedia ? "\n(screen clip was attached)" : "") };
     return {
       role: "user",
       content: [
         { type: "text", text: m.text },
-        ...m.images.map((url) => ({ type: "image_url", image_url: { url } })),
+        ...(m.images ?? []).map((url) => ({ type: "image_url", image_url: { url } })),
+        ...(m.audio ? [{ type: "input_audio", input_audio: { data: m.audio.data, format: "wav" } }] : []),
       ],
     };
   });
@@ -29,8 +31,8 @@ export function useChat(settings) {
   const clear = useCallback(() => setMessages([]), []);
 
   const send = useCallback(
-    async (text, images = []) => {
-      const history = [...messages, { role: "user", text, images }];
+    async (text, images = [], audio = null) => {
+      const history = [...messages, { role: "user", text, images, audio }];
       setMessages([...history, { role: "assistant", html: "" }]);
       setStreaming(true);
       abortRef.current = new AbortController();

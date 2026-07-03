@@ -56,6 +56,14 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 12px 40px #0009;
 }
 .settings-pop label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--muted); }
+.settings-pop { max-height: calc(100vh - 76px); overflow-y: auto; }
+.settings-pop h4 { margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.settings-pop .check { flex-direction: row; align-items: center; gap: 8px; color: var(--text); cursor: pointer; }
+.settings-pop .check input { accent-color: var(--accent); }
+.setting-group { display: flex; flex-direction: column; gap: 5px; }
+.setting-label { font-size: 13px; color: var(--muted); }
+.btn.icon { font-size: 16px; padding: 8px 11px; }
+.btn.icon.active { border-color: var(--accent); }
 .preset-row { display: flex; gap: 8px; }
 
 /* ---------- layout ---------- */
@@ -73,7 +81,10 @@ body.resizing iframe, body.resizing video { pointer-events: none; }
 .share-panel { border-right: 1px solid var(--border); background: var(--panel); padding: 16px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
 .panel-head { display: flex; justify-content: space-between; align-items: center; }
 .panel-head h2 { margin: 0; font-size: 16px; }
+.badges { display: flex; align-items: center; gap: 12px; }
 .live-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--green); }
+.live-badge.rec { color: var(--red); }
+.live-badge.rec .dot { background: var(--red); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 1.2s infinite; }
 @keyframes pulse { 50% { opacity: .3; } }
 .video-wrap { position: relative; border-radius: var(--radius); overflow: hidden; background: #000; border: 1px solid var(--border); aspect-ratio: 16/9; display: grid; place-items: center; }
@@ -86,6 +97,8 @@ body.resizing iframe, body.resizing video { pointer-events: none; }
 .segmented { display: flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .segmented button { flex: 1; padding: 8px 4px; background: transparent; border: none; color: var(--muted); font-size: 13px; }
 .segmented button.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 600; }
+.clip-buttons { display: flex; gap: 8px; }
+.clip-buttons .btn { flex: 1; font-size: 13px; }
 
 /* ---------- chat ---------- */
 .chat-panel { display: flex; flex-direction: column; min-height: 0; }
@@ -125,6 +138,8 @@ body.resizing iframe, body.resizing video { pointer-events: none; }
 .shot { position: relative; }
 .shot img { width: 96px; border-radius: 8px; border: 1px solid var(--accent); display: block; }
 .shot button { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; border: none; background: var(--red); color: #fff; font-size: 11px; line-height: 1; }
+.shot.audio-chip { display: flex; align-items: center; gap: 6px; background: var(--panel-2); border: 1px solid var(--accent-2); border-radius: 8px; padding: 8px 14px; font-size: 13px; }
+.audio-badge { font-size: 12px; color: var(--accent-2); margin-bottom: 6px; }
 .composer-row { display: flex; gap: 10px; align-items: flex-end; }
 .composer-row textarea { flex: 1; resize: none; border-radius: 12px; padding: 12px 14px; }
 .btn.send { padding: 12px 20px; white-space: nowrap; }

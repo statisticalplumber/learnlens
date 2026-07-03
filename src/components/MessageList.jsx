@@ -26,6 +26,7 @@ export function MessageList({ messages, streaming, onSaveNote, onPreview }) {
                     {m.images.map((src, j) => <img key={j} src={src} alt="shared frame" />)}
                   </div>
                 )}
+                {m.audio && <div className="audio-badge">🎙️ {m.audio.seconds}s audio clip</div>}
                 <p>{m.text}</p>
               </>
             ) : m.html ? (
