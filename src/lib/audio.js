@@ -1,3 +1,18 @@
+/** Downsamples Float32 PCM by box-averaging. Returns input untouched if already at/below toRate. */
+export function downsamplePcm(samples, fromRate, toRate) {
+  if (toRate >= fromRate) return samples;
+  const ratio = fromRate / toRate;
+  const out = new Float32Array(Math.floor(samples.length / ratio));
+  for (let i = 0; i < out.length; i++) {
+    const start = Math.floor(i * ratio);
+    const end = Math.min(Math.floor((i + 1) * ratio), samples.length);
+    let sum = 0;
+    for (let j = start; j < end; j++) sum += samples[j];
+    out[i] = sum / (end - start || 1);
+  }
+  return out;
+}
+
 /** Encodes mono Float32 PCM samples into a 16-bit WAV file, returned as base64. */
 export function pcmToWavBase64(samples, sampleRate) {
   const buf = new ArrayBuffer(44 + samples.length * 2);

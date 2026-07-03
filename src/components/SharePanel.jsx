@@ -66,11 +66,17 @@ export function SharePanel({ share, fps, setFps, onSnapshot, frameCount, recordi
             <button className="btn" onClick={() => onClip(10)}>⏪ Last 10 s</button>
             <button className="btn" onClick={() => onClip(30)}>⏪ Last 30 s</button>
           </div>
-          <p className="hint small">
-            {wantsAudio && !hasAudio
-              ? "No audio track — re-share and tick “share audio” to include sound."
-              : "Adds sampled frames" + (wantsAudio && hasAudio ? " + audio" : "") + " from the buffer to your next message."}
-          </p>
+          {wantsAudio && !hasAudio ? (
+            <p className="hint small warn">
+              ⚠️ This share has no audio — clips attach frames only. Stop and re-share, ticking
+              “Also share tab audio” (tab) or “Share system audio” (entire screen).
+              Window shares never carry audio.
+            </p>
+          ) : (
+            <p className="hint small">
+              Adds sampled frames{wantsAudio ? " + audio" : ""} from the buffer to your next message.
+            </p>
+          )}
         </div>
       )}
     </aside>
