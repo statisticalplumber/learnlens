@@ -31,6 +31,13 @@ CORS is allowed by default. The `--mmproj` projector file is required for vision
 - Frames are downscaled to ≤1280px JPEG before sending (see `src/lib/capture.js`).
 - Only the newest message carries images; older turns keep a text note, so context stays small for local models.
 
+## Study tools
+
+- **🃏 Anki export** — under any answer containing quiz questions, exports a `.txt` (tab-separated) you import straight into Anki (File → Import).
+- **📓 Notebook** — 💾 Save note under any answer stores it locally; open via the Notes button in the top bar, export all as a single HTML file.
+- **⛶ Artifacts** — SVG diagrams render inline in chat; the Preview button opens any answer in a sandboxed iframe where scripts and animations run (interactive widgets, mini-quizzes with JS).
+- **↔ Resizable panels** — drag the divider between the screen view and the chat.
+
 ## Code map
 
 ```
@@ -50,7 +57,6 @@ Each file is small and single-purpose — add features by adding a hook or compo
 
 ## Ideas to add next
 
-- Flashcard export (Anki format) from quiz answers
-- Session notes: "save this explanation" to a notebook
 - Voice input via Web Speech API
 - Multi-frame burst for fast-moving videos
+- Scroll the shared tab from the app (Chrome's Captured Surface Control API)

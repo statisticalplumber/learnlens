@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PRESETS } from "../config.js";
 
-export function SettingsBar({ settings, setSettings, onClear }) {
+export function SettingsBar({ settings, setSettings, onClear, onNotes, noteCount }) {
   const [open, setOpen] = useState(false);
   const set = (k) => (e) => setSettings({ ...settings, [k]: e.target.value });
 
@@ -9,6 +9,7 @@ export function SettingsBar({ settings, setSettings, onClear }) {
     <header className="topbar">
       <div className="logo">🔍 Learn<span>Lens</span></div>
       <div className="topbar-actions">
+        <button className="btn ghost" onClick={onNotes}>📓 Notes{noteCount ? ` (${noteCount})` : ""}</button>
         <button className="btn ghost" onClick={onClear}>🧹 New chat</button>
         <button className="btn ghost" onClick={() => setOpen(!open)}>⚙️ {settings.model}</button>
       </div>
