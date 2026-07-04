@@ -73,9 +73,14 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .divider:hover, body.resizing .divider { background: var(--accent); }
 body.resizing { user-select: none; cursor: col-resize; }
 body.resizing iframe, body.resizing video { pointer-events: none; }
+.share-toggle { display: none; }
 @media (max-width: 860px) {
   .layout { grid-template-columns: 1fr !important; grid-template-rows: auto 1fr; }
   .divider { display: none; }
+  .share-toggle { display: inline-flex; }
+  .layout.share-hidden { grid-template-rows: 1fr; }
+  .layout.share-hidden .share-panel { display: none; }
+  .layout:not(.share-hidden) .chat-panel { display: none; }
 }
 
 /* ---------- share panel ---------- */

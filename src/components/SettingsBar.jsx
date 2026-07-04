@@ -28,7 +28,7 @@ function Segmented({ options, value, onPick }) {
   );
 }
 
-export function SettingsBar({ settings, setSettings, onClear, onNotes, noteCount }) {
+export function SettingsBar({ settings, setSettings, onClear, onNotes, noteCount, shareVisible, onToggleShare }) {
   const [open, setOpen] = useState(false);
   const set = (k) => (e) => setSettings({ ...settings, [k]: e.target.value });
   const setVal = (k, v) => setSettings({ ...settings, [k]: v });
@@ -37,6 +37,9 @@ export function SettingsBar({ settings, setSettings, onClear, onNotes, noteCount
     <header className="topbar">
       <div className="logo">🔍 Learn<span>Lens</span></div>
       <div className="topbar-actions">
+        <button className="btn ghost share-toggle" onClick={onToggleShare}>
+          {shareVisible ? "💬 View chat" : "🖥️ View screen"}
+        </button>
         <button className="btn ghost" onClick={onNotes}>📓 Notes{noteCount ? ` (${noteCount})` : ""}</button>
         <button className="btn ghost" onClick={onClear}>🧹 New chat</button>
         <button

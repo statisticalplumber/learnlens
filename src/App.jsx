@@ -22,6 +22,7 @@ export default function App() {
   const [clipAudio, setClipAudio] = useState(null); // { data, seconds } pending attach
   const [notesOpen, setNotesOpen] = useState(false);
   const [artifact, setArtifact] = useState(null); // html string shown in sandbox modal
+  const [shareVisible, setShareVisible] = useState(true); // mobile: toggle screen share vs chat
 
   const share = useScreenShare();
   const { getLiveFrame, frameCount } = useAutoCapture(share.videoRef, share.sharing, fps);
@@ -79,8 +80,10 @@ export default function App() {
         onClear={chat.clear}
         onNotes={() => setNotesOpen((o) => !o)}
         noteCount={notes.notes.length}
+        shareVisible={shareVisible}
+        onToggleShare={() => setShareVisible((v) => !v)}
       />
-      <main className="layout" style={{ "--share-w": `${resizer.width}px` }}>
+      <main className={`layout ${shareVisible ? "" : "share-hidden"}`} style={{ "--share-w": `${resizer.width}px` }}>
         <SharePanel
           share={{ ...share, start: startShare }}
           fps={fps}
